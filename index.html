@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>电气工程及其自动化｜大学四年新生游戏地图</title>
+<style>
+:root{
+  --orange:#F98C53;
+  --green:#D2E0AA;
+  --blue:#ABD7FB;
+  --cream:#F9F2EF;
+  --peach:#FCCEB4;
+  --white:#FFFDFC;
+  --ink:#2B3340;
+  --muted:#7A817A;
+  --line:#E6E0D8;
+  --shadow:0 20px 50px rgba(77,87,66,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(210,224,170,.7), transparent 18%),
+    radial-gradient(circle at 90% 12%, rgba(171,215,251,.6), transparent 18%),
+    linear-gradient(180deg,#F9F2EF 0%, #F7F1EC 100%);
+  color:var(--ink);
+}
+button{font:inherit;color:inherit}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1280px,94vw);margin:0 auto}
+.nav{
+  position:sticky;top:0;z-index:30;
+  background:rgba(249,242,239,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(43,51,64,.06)
+}
+.nav-inner{
+  height:74px;display:grid;grid-template-columns:270px 1fr 330px;
+  align-items:center;gap:16px
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand-badge{
+  width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--orange),#ffb47b);
+  display:grid;place-items:center;color:#fff;font-size:20px
+}
+.tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.tabs a{
+  background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px;
+  font-size:12px;color:var(--muted)
+}
+.player-hud{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.avatar{
+  width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffd9cb,var(--blue));
+  display:grid;place-items:center;font-size:22px
+}
+.status{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px;min-width:240px
+}
+.status-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}
+.xpbar{height:10px;background:#F2EAE3;border-radius:999px;overflow:hidden}
+.xpbar span{display:block;width:12%;height:100%;background:linear-gradient(90deg,var(--orange),#ffb072);border-radius:999px}
+
+.hero{
+  display:grid;grid-template-columns:1.04fr .96fr;gap:32px;align-items:center;
+  padding:50px 0 26px
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;background:var(--green);
+  padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700
+}
+.hero h1{
+  font-size:clamp(46px,6.8vw,84px);line-height:.97;letter-spacing:-3px;
+  margin:18px 0 14px
+}
+.hero h1 .c{color:var(--orange)}
+.hero p{max-width:640px;color:var(--muted);line-height:1.8;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 18px;
+  font-weight:700;cursor:pointer
+}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+
+.tutorial-card{
+  background:var(--white);border:1px solid rgba(43,51,64,.06);
+  border-radius:34px;box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden
+}
+.tutorial-card:before{
+  content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--blue);opacity:.45
+}
+.tutorial-card:after{
+  content:"";position:absolute;left:-90px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:var(--green);opacity:.45
+}
+.tutorial-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.role{display:flex;align-items:center;gap:10px}
+.role small{display:block;color:var(--muted);margin-top:3px}
+.newbie{background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:999px;font-size:11px}
+.first-30{
+  position:relative;z-index:2;background:linear-gradient(135deg,#EAF2CB,var(--green));
+  border-radius:24px;padding:18px;margin-top:16px
+}
+.first-30 h3{margin:0 0 8px;font-size:18px}
+.first-30 p{margin:0;font-size:12px;line-height:1.6;color:#596151}
+.todo-mini{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.todo{
+  background:#fff;border-radius:18px;padding:13px;border:1px solid rgba(43,51,64,.05)
+}
+.todo b{display:block;font-size:12px}
+.todo small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}
+
+.section{padding:78px 0}
+.section.alt{background:#EFF4DD}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:28px}
+.section-head h2{margin:0;font-size:42px;line-height:1.06;letter-spacing:-1.5px}
+.section-head p{max-width:480px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+
+.explain-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.explain-main,.explain-side{
+  background:#fff;border:1px solid var(--line);border-radius:30px;padding:24px;box-shadow:var(--shadow)
+}
+.explain-main h3,.explain-side h3{margin:0 0 16px;font-size:20px}
+.link-chain{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center}
+.chain{
+  background:var(--cream);border-radius:18px;padding:14px;text-align:center;font-size:11px;line-height:1.4;min-height:92px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.chain .ico{font-size:26px;margin-bottom:6px}
+.arrow{text-align:center;color:var(--orange);font-size:22px}
+.glossary{display:grid;gap:10px}
+.term{background:var(--cream);border-radius:18px;padding:13px}
+.term b{font-size:12px}
+.term span{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:4px}
+
+.map-shell{
+  background:var(--white);border:1px solid rgba(43,51,64,.06);border-radius:38px;
+  box-shadow:var(--shadow);padding:24px
+}
+.map-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.map-title{font-weight:800}
+.legend{display:flex;gap:8px;flex-wrap:wrap}
+.legend span{background:#fff;border:1px solid var(--line);padding:7px 9px;border-radius:999px;font-size:10px;color:var(--muted)}
+.map-area{
+  position:relative;min-height:700px;border-radius:28px;overflow:hidden;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(210,224,170,.62), transparent 16%),
+    radial-gradient(circle at 80% 17%, rgba(252,206,180,.62), transparent 16%),
+    radial-gradient(circle at 25% 82%, rgba(171,215,251,.55), transparent 14%),
+    radial-gradient(circle at 82% 72%, rgba(249,140,83,.18), transparent 16%),
+    linear-gradient(180deg,#F7F0EA,#FAF7F3);
+  border:1px solid rgba(43,51,64,.04)
+}
+.path{position:absolute;inset:0;z-index:1}
+.path svg{width:100%;height:100%}
+.world-node{position:absolute;z-index:4;width:215px;cursor:pointer;transition:.25s ease}
+.world-node:hover{transform:translateY(-8px)}
+.world-bubble{
+  width:150px;height:150px;margin:0 auto;border-radius:42px;
+  display:grid;place-items:center;font-size:52px;position:relative;
+  box-shadow:0 16px 32px rgba(0,0,0,.09);border:8px solid rgba(255,255,255,.72)
+}
+.world-bubble:before{content:"";position:absolute;inset:12px;border-radius:34px;border:2px dashed rgba(255,255,255,.45)}
+.w1 .world-bubble{background:linear-gradient(160deg,#EAF2CB,var(--green))}
+.w2 .world-bubble{background:linear-gradient(160deg,#E8F4FE,var(--blue))}
+.w3 .world-bubble{background:linear-gradient(160deg,#FFE9DB,var(--peach))}
+.w4 .world-bubble{background:linear-gradient(160deg,#FFD9C2,var(--orange));color:#fff}
+.world-node .stage-num{
+  position:absolute;left:50%;transform:translateX(-50%);top:-12px;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:10px;font-weight:800
+}
+.world-node h3{text-align:center;font-size:20px;margin:12px 0 6px}
+.world-node p{text-align:center;font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+.world-node .chips{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:9px}
+.world-node .chips span{font-size:9px;background:#fff;border:1px solid var(--line);padding:5px 7px;border-radius:999px}
+.w1{left:7%;top:19%}.w2{left:34%;top:10%}.w3{left:57%;top:42%}.w4{right:6%;top:62%}
+
+.tip{
+  position:absolute;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:20px;padding:13px;width:230px;font-size:11px;line-height:1.5
+}
+.tip b{display:block;margin-bottom:5px;font-size:12px}
+.tip1{left:2%;bottom:4%}.tip2{right:2%;top:4%}
+.tip3{right:31%;bottom:4%}
+
+.year-guide{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.year-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px}
+.year-card .n{font-size:10px;color:var(--orange);font-weight:800}
+.year-card h4{font-size:16px;margin:7px 0}
+.year-card p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+.year-card ul{padding-left:16px;font-size:11px;line-height:1.7;color:#5f665f}
+
+.timeline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.timeline-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px}
+.timeline-card:nth-child(1){background:#EDF2D7}
+.timeline-card:nth-child(2){background:#E8F4FE}
+.timeline-card:nth-child(3){background:#FFE8DA}
+.timeline-card:nth-child(4){background:#FFE0CD}
+.timeline-card .time{font-size:10px;font-weight:800;color:var(--orange)}
+.timeline-card h4{margin:7px 0 8px;font-size:15px}
+.timeline-card p{margin:0;color:#60675f;font-size:11px;line-height:1.55}
+
+.dont-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.do,.dont{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px}
+.do h3,.dont h3{margin:0 0 14px;font-size:18px}
+.list{display:grid;gap:9px}
+.item{background:var(--cream);border-radius:16px;padding:12px;font-size:12px;line-height:1.5}
+.do .item{background:#EEF3D8}
+.dont .item{background:#FFE8DE}
+
+.portal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.portal{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center}
+.portal .ico{font-size:30px}
+.portal h4{margin:10px 0 6px;font-size:13px}
+.portal p{margin:0;color:var(--muted);font-size:10px;line-height:1.45}
+
+.drawer{
+  position:fixed;top:0;right:-700px;width:min(700px,96vw);height:100vh;background:var(--cream);
+  box-shadow:-24px 0 60px rgba(0,0,0,.16);transition:.35s ease;z-index:50;overflow:auto;padding:28px
+}
+.drawer.open{right:0}
+.overlay{position:fixed;inset:0;background:rgba(43,51,64,.18);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.overlay.open{opacity:1;pointer-events:auto}
+.close{float:right;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);cursor:pointer}
+.drawer-hero{margin-top:48px;border-radius:32px;padding:24px}
+.drawer-hero.green{background:linear-gradient(160deg,#EAF2CB,var(--green))}
+.drawer-hero.blue{background:linear-gradient(160deg,#E8F4FE,var(--blue))}
+.drawer-hero.peach{background:linear-gradient(160deg,#FFE8DA,var(--peach))}
+.drawer-hero.orange{background:linear-gradient(160deg,#FFD8C2,var(--orange));color:#fff}
+.drawer-hero .big{font-size:62px}
+.drawer h2{margin:14px 0 8px;font-size:32px}
+.drawer .lead{font-size:13px;line-height:1.7;color:#5c655d}
+.drawer-hero.orange .lead{color:#fff8f5}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badges span{background:rgba(255,255,255,.72);padding:6px 9px;border-radius:999px;font-size:10px;color:#495149}
+.d-section{margin-top:22px;padding-top:18px;border-top:1px dashed #DAD3CB}
+.d-section h4{margin:0 0 12px;font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--orange)}
+.semesters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sem,.d-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px}
+.sem h5{margin:0 0 7px;font-size:14px}
+.sem p{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.d-card{font-size:12px;line-height:1.5}
+.reward{background:#EDF2D7}.boss{background:#FFE8DE}.hidden{background:#EAF5FE}.project{background:#FFF0E7}
+.checkpoint{background:#F3EDD9}
+
+@media(max-width:1080px){
+  .nav-inner{grid-template-columns:1fr auto}.tabs{display:none}
+  .hero{grid-template-columns:1fr}
+  .explain-grid{grid-template-columns:1fr}
+  .link-chain{grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr}
+  .year-guide,.timeline-grid{grid-template-columns:1fr 1fr}
+  .portal-grid{grid-template-columns:repeat(3,1fr)}
+  .map-area{min-height:1150px}
+  .world-node{position:relative;left:auto!important;right:auto!important;top:auto!important;width:100%;margin-bottom:20px}
+  .world-node-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:26px}
+  .path,.tip{display:none}
+}
+@media(max-width:680px){
+  .status{display:none}
+  .section-head{display:block}.section-head p{margin-top:12px}
+  .link-chain{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}
+  .world-node-wrap,.year-guide,.timeline-grid,.dont-grid,.semesters,.d-grid{grid-template-columns:1fr}
+  .portal-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><div class="brand-badge">⚡</div><div>电气工程 · 新生<span style="color:var(--orange)">游戏地图</span></div></div>
+    <div class="tabs">
+      <a href="#before">先看懂专业</a>
+      <a href="#map">四年地图</a>
+      <a href="#freshman">新生30天</a>
+      <a href="#career">未来路线</a>
+    </div>
+    <div class="player-hud">
+      <div class="status">
+        <div class="status-row"><span>Lv.0 刚入学</span><span>600 / 5000 XP</span></div>
+        <div class="xpbar"><span></span></div>
+      </div>
+      <div class="avatar">👩🏻‍🎓</div>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="kicker">🎮 给电气新生的第一张专业地图</div>
+    <h1>先别急着卷。<br>先看懂这四年，<br>到底在<span class="c">玩什么。</span></h1>
+    <p>
+      刚入学最容易迷茫的不是“不会学”，而是根本不知道：高数为什么重要？PLC 什么时候学？比赛要不要参加？证书什么时候考？这个专业毕业到底能做什么？这张地图先把这些问题讲明白。
+    </p>
+    <div class="hero-actions">
+      <button class="btn primary" onclick="document.querySelector('#before').scrollIntoView()">先看懂这个专业</button>
+      <button class="btn" onclick="document.querySelector('#map').scrollIntoView()">直接看四年地图</button>
+    </div>
+  </div>
+
+  <div class="tutorial-card">
+    <div class="tutorial-top">
+      <div class="role">
+        <div class="avatar">🧑🏻‍🎓</div>
+        <div><b>角色：电气新生</b><small>当前状态：什么都想学，又不知道从哪开始</small></div>
+      </div>
+      <div class="newbie">新手教程</div>
+    </div>
+
+    <div class="first-30">
+      <h3>🎯 入学后前 30 天，先做这 4 件事</h3>
+      <p>不要一上来就找“大学四年逆袭计划”。先把专业、课程、资源和自己的节奏看懂。</p>
+    </div>
+
+    <div class="todo-mini">
+      <div class="todo"><b>01 看懂培养方案</b><small>知道哪些是基础课、专业课、方向课</small></div>
+      <div class="todo"><b>02 找一位高年级学长</b><small>问：哪些课难、哪些事值得提前做</small></div>
+      <div class="todo"><b>03 去一次实验室</b><small>先看见真实设备，比只看课表更有感觉</small></div>
+      <div class="todo"><b>04 看 3 个真实岗位</b><small>提前知道“学这些最后是为了什么”</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="before">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>先用 3 分钟，看懂“电气工程及其自动化”</h2>
+      <p>对刚入学的人来说，最重要的是先知道课程不是散的。它们最后会一层层连成系统。</p>
+    </div>
+
+    <div class="explain-grid">
+      <div class="explain-main">
+        <h3>🧠 你大学四年其实是在学这条链</h3>
+        <div class="link-chain">
+          <div class="chain"><div class="ico">📐</div>数学 / 物理<br>先会描述世界</div>
+          <div class="arrow">→</div>
+          <div class="chain"><div class="ico">⚡</div>电路 / 电子<br>看懂信号和能量</div>
+          <div class="arrow">→</div>
+          <div class="chain"><div class="ico">🤖</div>控制 / PLC<br>让系统按目标运行</div>
+          <div class="arrow">→</div>
+          <div class="chain"><div class="ico">🏭</div>电机 / 电力系统<br>进入真实工程</div>
+          <div class="arrow">→</div>
+          <div class="chain"><div class="ico">🧰</div>项目 / 实习<br>把知识变成能力</div>
+        </div>
+      </div>
+
+      <div class="explain-side">
+        <h3>📖 新生最常见的 5 个词</h3>
+        <div class="glossary">
+          <div class="term"><b>PLC 是什么？</b><span>工业里常用的控制器，工厂自动化、机器人、产线都会碰到。</span></div>
+          <div class="term"><b>MATLAB / Simulink 是什么？</b><span>用来做计算、建模和控制系统仿真的工具。</span></div>
+          <div class="term"><b>电力电子是什么？</b><span>把“电”高效转换成你需要的形式，新能源、电驱、充电桩都离不开。</span></div>
+          <div class="term"><b>自动控制在干嘛？</b><span>让系统自己纠错、自己稳定到你想要的状态。</span></div>
+          <div class="term"><b>电机为什么重要？</b><span>很多设备真正“动起来”的核心，就是电机与驱动。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="map">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>大学四年主地图</h2>
+      <p>这四年不是平均用力。每一年真正要解决的问题完全不同。</p>
+    </div>
+
+    <div class="map-shell">
+      <div class="map-top">
+        <div class="map-title">🗺️ 从“什么都不懂”到“知道自己去哪”</div>
+        <div class="legend">
+          <span>📚 课程</span><span>🧪 实验</span><span>🧰 项目</span><span>👾 Boss</span><span>🎁 奖励</span>
+        </div>
+      </div>
+
+      <div class="map-area">
+        <div class="path">
+          <svg viewBox="0 0 1200 700" preserveAspectRatio="none">
+            <path d="M110 180 C250 90, 320 290, 470 210 S720 90, 810 310 S940 460, 1080 540"
+                  fill="none" stroke="#cdbbaa" stroke-width="18" stroke-linecap="round" stroke-dasharray="10 26"/>
+          </svg>
+        </div>
+
+        <div class="world-node-wrap">
+          <div class="world-node w1" onclick="openYear('y1')">
+            <div class="stage-num">YEAR 01</div>
+            <div class="world-bubble">🏡📐</div>
+            <h3>大一 · 新手村</h3>
+            <p>先适应，再打基础。<br>不要急着卷项目。</p>
+            <div class="chips"><span>高数</span><span>C语言</span><span>专业认知</span></div>
+          </div>
+
+          <div class="world-node w2" onclick="openYear('y2')">
+            <div class="stage-num">YEAR 02</div>
+            <div class="world-bubble">🔬🤖</div>
+            <h3>大二 · 技能升级区</h3>
+            <p>开始真正学专业，<br>做出第一个作品。</p>
+            <div class="chips"><span>模电</span><span>PLC</span><span>自控</span></div>
+          </div>
+
+          <div class="world-node w3" onclick="openYear('y3')">
+            <div class="stage-num">YEAR 03</div>
+            <div class="world-bubble">🛤️🧭</div>
+            <h3>大三 · 分岔路口</h3>
+            <p>开始选方向，<br>用项目和实习验证。</p>
+            <div class="chips"><span>方向</span><span>项目</span><span>实习</span></div>
+          </div>
+
+          <div class="world-node w4" onclick="openYear('y4')">
+            <div class="stage-num">YEAR 04</div>
+            <div class="world-bubble">🏙️🎓</div>
+            <h3>大四 · 终局关卡</h3>
+            <p>把四年的东西，<br>换成 Offer / 录取。</p>
+            <div class="chips"><span>毕设</span><span>面试</span><span>毕业</span></div>
+          </div>
+        </div>
+
+        <div class="tip tip1"><b>🌱 大一最重要：</b>别急着“赢在起跑线”，先别挂科、先看懂专业、先建立自己的学习节奏。</div>
+        <div class="tip tip2"><b>🧰 大二开始：</b>课程之外，至少做一个能真正运行的小项目。</div>
+        <div class="tip tip3"><b>🧭 大三必须：</b>开始看岗位 / 院校，用真实信息做方向选择。</div>
+      </div>
+    </div>
+
+    <div class="year-guide">
+      <div class="year-card">
+        <div class="n">大一要回答</div><h4>“这个专业到底是什么？”</h4>
+        <p>目标不是做很多，而是建立地图。</p>
+        <ul><li>搞懂培养方案</li><li>稳住高数 / 物理 / 编程</li><li>第一次看实验室和岗位</li></ul>
+      </div>
+      <div class="year-card">
+        <div class="n">大二要回答</div><h4>“我能不能真的做出来？”</h4>
+        <p>从知识开始走向技能。</p>
+        <ul><li>模电 / 数电 / 自控</li><li>单片机 / PLC</li><li>做第一个实体项目</li></ul>
+      </div>
+      <div class="year-card">
+        <div class="n">大三要回答</div><h4>“我以后往哪走？”</h4>
+        <p>开始用真实经历验证方向。</p>
+        <ul><li>找方向</li><li>实习 / 比赛 / 科研</li><li>简历与作品集</li></ul>
+      </div>
+      <div class="year-card">
+        <div class="n">大四要回答</div><h4>“我怎么拿到结果？”</h4>
+        <p>这一年核心是交付。</p>
+        <ul><li>毕设 / 论文</li><li>秋招 / 考研复试</li><li>下一阶段入场券</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="freshman">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>新生版时间轴：什么时候该碰什么</h2>
+      <p>很多焦虑都来自“太早焦虑未来、太晚准备关键事情”。这张时间轴会更适合刚入学的人。</p>
+    </div>
+
+    <div class="timeline-grid">
+      <div class="timeline-card">
+        <div class="time">入学 0–30 天</div>
+        <h4>先看懂环境</h4>
+        <p>培养方案、教务系统、实验室、图书馆、学长学姐、社团和学校资源。先知道“去哪找答案”。</p>
+      </div>
+      <div class="timeline-card">
+        <div class="time">大一结束前</div>
+        <h4>先别让基础掉队</h4>
+        <p>高数、物理、编程别出现大洞。可以摸 MATLAB、单片机，但不用疯狂卷证书。</p>
+      </div>
+      <div class="timeline-card">
+        <div class="time">大二结束前</div>
+        <h4>至少留下一件作品</h4>
+        <p>课程设计、小硬件、PLC 控制、单片机作品都行。重点是能运行、能解释、能展示。</p>
+      </div>
+      <div class="timeline-card">
+        <div class="time">大三开始</div>
+        <h4>认真看未来</h4>
+        <p>开始看岗位 JD、目标院校、实习、项目和方向。不要等大四才第一次思考就业。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>刚入学，哪些事该做，哪些事不用急</h2>
+      <p>这部分我觉得对新生尤其重要：不是所有“大学建议”都要马上执行。</p>
+    </div>
+
+    <div class="dont-grid">
+      <div class="do">
+        <h3>✅ 现在值得做</h3>
+        <div class="list">
+          <div class="item">看懂培养方案，知道四年课程为什么这样排。</div>
+          <div class="item">把高数、物理、编程这几门基础课稳住。</div>
+          <div class="item">去实验室、企业开放日、专业讲座“看见真实世界”。</div>
+          <div class="item">学会问学长学姐具体问题，而不是只问“这个专业好吗”。</div>
+          <div class="item">开始保存自己的实验、项目、比赛、作品记录。</div>
+        </div>
+      </div>
+      <div class="dont">
+        <h3>⏳ 现在不用太急</h3>
+        <div class="list">
+          <div class="item">不用大一就决定一辈子做电网还是新能源。</div>
+          <div class="item">不用一口气考很多和目标无关的证书。</div>
+          <div class="item">不用因为别人参加很多比赛就疯狂跟。</div>
+          <div class="item">不用提前把所有专业软件都学一遍。</div>
+          <div class="item">不用把大学四年排到每个月，方向会随着体验不断修正。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="career">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>先知道就好：毕业后的 6 条常见路线</h2>
+      <p>新生现在不用选，但最好先知道“这个专业原来还能这样走”。</p>
+    </div>
+
+    <div class="portal-grid">
+      <div class="portal"><div class="ico">⚡</div><h4>电网 / 电力系统</h4><p>供配电、继保、电力系统分析</p></div>
+      <div class="portal"><div class="ico">🤖</div><h4>工业自动化</h4><p>PLC、HMI、伺服、机器人</p></div>
+      <div class="portal"><div class="ico">🔋</div><h4>新能源 / 电驱</h4><p>电力电子、逆变器、电机控制</p></div>
+      <div class="portal"><div class="ico">🧠</div><h4>控制算法</h4><p>建模、优化、Simulink</p></div>
+      <div class="portal"><div class="ico">🛠️</div><h4>嵌入式 / 硬件</h4><p>MCU、传感器、通信</p></div>
+      <div class="portal"><div class="ico">🎓</div><h4>科研 / 考研</h4><p>论文、实验、研究方向</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <button class="close" onclick="closeDrawer()">×</button>
+  <div id="drawerContent"></div>
+</aside>
+
+<script>
+const years={
+y1:{
+ theme:"green",icon:"🏡📐",title:"大一 · 新手村",
+ lead:"大一不是“专业还没开始”，而是在搭整个专业的地基。最重要的是适应大学、看懂专业、稳住基础课，并建立找信息的能力。",
+ badges:["适应大学","数理基础","编程入门","专业认知"],
+ semesters:[
+   {title:"上学期 · 新手教程",body:"高数、线代、大学物理、C语言、专业导论。先别追求花哨，先把底层能力稳住。"},
+   {title:"下学期 · 电路启蒙",body:"电路基础、电工实验、MATLAB 入门。第一次真正开始接触“电气味”。"}
+ ],
+ main:["看懂培养方案","高数 / 线代不掉队","学会一种基础编程语言","学会用学校资源找答案","至少去一次实验室"],
+ side:["找一位学长做专业访谈","看 3 个真实岗位 JD","做一个 Python / MATLAB 小工具","参加一次专业讲座"],
+ boss:["高数期末周","自由太多导致摆烂","不知道专业以后能干嘛"],
+ projects:["交流电波形小程序","用电量计算器","培养方案技能树"],
+ rewards:["专业地图","数学基础","编程入门","实验启蒙"],
+ checkpoint:["大一结束时：你应该能说清楚这个专业大概学什么","知道哪几门基础课后面会反复用","至少见过真实设备和真实岗位"]
+},
+y2:{
+ theme:"blue",icon:"🔬🤖",title:"大二 · 技能升级区",
+ lead:"这一年开始真正进入专业核心。重点从“我听懂了吗”变成“我能不能做出来”。",
+ badges:["专业技能","电子基础","自动化入门","第一个作品"],
+ semesters:[
+   {title:"上学期 · 电子工坊",body:"模电、数电、单片机。开始做第一个真正能运行的硬件作品。"},
+   {title:"下学期 · 自动化训练场",body:"自动控制、PLC、电机拖动、传感器。系统开始“自己动起来”。"}
+ ],
+ main:["掌握模电 / 数电基础","完成单片机小作品","掌握 PLC 入门","用 Simulink 做一次控制仿真","完成课程设计"],
+ side:["参加电子设计竞赛","学一点电气 CAD / EPLAN","跟一次实验室项目","做一次项目展示"],
+ boss:["模电听懂但不会做","自动控制公式多","代码和硬件一起报错"],
+ projects:["LED 流水灯","温控系统","PLC 小产线","PID 仿真"],
+ rewards:["第一件实体作品","PLC 技能","控制思维","项目协作"],
+ checkpoint:["大二结束时：至少有 1 个能展示的作品","知道自己更喜欢硬件、控制还是电力方向","开始形成自己的技能树"]
+},
+y3:{
+ theme:"peach",icon:"🛤️🧭",title:"大三 · 分岔路口",
+ lead:"这一年真正的主线变成方向选择。课程还在继续，但项目、实习、岗位和考研信息开始比“多上一门课”更重要。",
+ badges:["方向判断","项目积累","实习验证","正式简历"],
+ semesters:[
+   {title:"上学期 · 专业大陆",body:"电力电子、电力系统、供配电、方向选修。开始识别自己更偏哪条路线。"},
+   {title:"下学期 · 项目副本",body:"项目、比赛、科研、实习、简历。用真实经历验证方向。"}
+ ],
+ main:["确定 1 个主方向","收集 10 个目标岗位 / 院校信息","完成一段项目或实习","形成正式简历 / 作品集","补齐能力短板"],
+ side:["职业访谈","企业开放日","行业竞赛","技术文章 / 项目复盘"],
+ boss:["方向选择焦虑","考研就业两线作战","实习经历为空","比较焦虑"],
+ projects:["新能源控制系统","智能配电","机器人工作站","电驱仿真"],
+ rewards:["方向罗盘","正式简历","项目 / 实习经历","能力缺口地图"],
+ checkpoint:["大三结束时：你应该有一个明确主方向","至少有一段能讲清楚的项目 / 实习","知道自己还缺什么"]
+},
+y4:{
+ theme:"orange",icon:"🏙️🎓",title:"大四 · 终局关卡",
+ lead:"这一年核心是交付：把前三年的积累换成毕业、Offer、录取或下一阶段入口。",
+ badges:["毕业设计","面试冲刺","结果交付","身份切换"],
+ semesters:[
+   {title:"上学期 · 决战阶段",body:"秋招、考研、复试准备、毕设开题。集中资源冲最终结果。"},
+   {title:"下学期 · 毕业终章",body:"毕设、论文、答辩、春招补录、入职 / 升学准备。"}
+ ],
+ main:["完成毕业设计 / 论文","准备技术面试 / 复试","整理完整作品集","复盘四年项目","做好下一阶段准备"],
+ side:["毕业成果主页","补一个代表性项目","建立长期联系","做四年成长档案"],
+ boss:["毕设 + 求职一起爆炸","技术面试压力","结果不确定性"],
+ projects:["毕业设计系统","完整作品集","项目总复盘","答辩展示资料"],
+ rewards:["毕业证书","Offer / 录取","完整作品集","工程师身份解锁"],
+ checkpoint:["毕业时：你应该能说清楚自己会什么","能拿出项目证明","知道下一阶段为什么这样选"]
+}
+};
+
+function grid(title,items,cls=""){
+ return `<div class="d-section"><h4>${title}</h4><div class="d-grid">${items.map(i=>`<div class="d-card ${cls}">${i}</div>`).join("")}</div></div>`
+}
+function openYear(key){
+ const y=years[key];
+ document.getElementById("drawerContent").innerHTML=`
+  <div class="drawer-hero ${y.theme}">
+    <div class="big">${y.icon}</div>
+    <h2>${y.title}</h2>
+    <div class="lead">${y.lead}</div>
+    <div class="badges">${y.badges.map(b=>`<span>${b}</span>`).join("")}</div>
+  </div>
+  <div class="d-section">
+    <h4>两个学期怎么走</h4>
+    <div class="semesters">${y.semesters.map(s=>`<div class="sem"><h5>${s.title}</h5><p>${s.body}</p></div>`).join("")}</div>
+  </div>
+  ${grid("主线任务",y.main)}
+  ${grid("隐藏支线",y.side,"hidden")}
+  ${grid("Boss 关卡",y.boss,"boss")}
+  ${grid("推荐项目",y.projects,"project")}
+  ${grid("通关奖励",y.rewards,"reward")}
+  ${grid("这一年结束时，你应该达到",y.checkpoint,"checkpoint")}
+ `;
+ document.getElementById("drawer").classList.add("open");
+ document.getElementById("overlay").classList.add("open");
+}
+function closeDrawer(){
+ document.getElementById("drawer").classList.remove("open");
+ document.getElementById("overlay").classList.remove("open");
+}
+</script>
+</body>
+</html>
